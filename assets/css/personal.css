@@ -174,3 +174,41 @@ main section { scroll-margin-top: 6rem; }
   }
   .inner-page .header-inner { padding-right: 4rem; }
 }
+
+/* Keep each destination recognizable while the cover contracts. */
+nav a { position: relative; }
+nav a[aria-current="page"], nav a:hover { text-decoration: none; }
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -.2rem;
+  width: 1.6rem;
+  height: 2px;
+  background: #18d26e;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+nav a:is([aria-current="page"], :hover, :focus-visible)::after { transform: scaleX(1); }
+.inner-page main h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-top: .65rem;
+  background: #18d26e;
+}
+@keyframes reveal-section {
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .interactive .site-header { transition: min-height .35s ease-in-out; }
+  .site-header h1 { transition: font-size .3s ease; }
+  nav a::after { transition: transform .22s ease; }
+  .interactive main > section:not([hidden]), .interactive nav.open {
+    animation: reveal-section .4s ease-out both;
+  }
+  .interactive:not(.inner-page) .subtitle,
+  .interactive:not(.inner-page) .linkedin { animation: reveal-section .35s ease-out both; }
+}
